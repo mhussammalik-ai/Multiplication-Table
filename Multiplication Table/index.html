@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplication Table</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 50px;
+    background: #f4f4f4;
+}
+h1 {
+    text-align: center;
+    color: #333;
+}
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 300px;
+    background: #fff;
+}
+td, th {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+tr:nth-child(even){
+    background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<h1>Multiplication Table</h1>
+<table id="tableOutput">
+</table>
+
+<script>
+// Ask user for table number
+let userInput = prompt("Enter your table number!");
+
+// Convert to number
+let number = parseInt(userInput);
+
+// Validate input
+if(isNaN(number)){
+    alert("Please enter a valid number!");
+} else {
+    // Get table element
+    let table = document.getElementById("tableOutput");
+
+    // Loop from 1 to 10
+    for(let i = 1; i <= 10; i++){
+        // Print in console
+        console.log(`${number} x ${i} = ${number * i}`);
+
+        // Create table row
+        let row = table.insertRow();
+        let cell1 = row.insertCell(0);
+        let cell2 = row.insertCell(1);
+        let cell3 = row.insertCell(2);
+
+        cell1.innerHTML = number;
+        cell2.innerHTML = `x ${i}`;
+        cell3.innerHTML = number * i;
+    }
+}
+</script>
+
+</body>
+</html>

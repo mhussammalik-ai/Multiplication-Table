@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Loops Multiplication Table</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f4f4f4;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+section {
+    background: #fff;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+table {
+    margin: 10px auto;
+    border-collapse: collapse;
+}
+td, th {
+    border: 1px solid #333;
+    padding: 8px 12px;
+    text-align: center;
+}
+tr:nth-child(even){
+    background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<h1>Multiplication Table Using All Loops</h1>
+
+<section id="forLoop">
+<h2>FOR Loop</h2>
+<table id="forTable"></table>
+</section>
+
+<section id="whileLoop">
+<h2>WHILE Loop</h2>
+<table id="whileTable"></table>
+</section>
+
+<section id="doWhileLoop">
+<h2>DO..WHILE Loop</h2>
+<table id="doWhileTable"></table>
+</section>
+
+<section id="forEachLoop">
+<h2>FOREACH Loop</h2>
+<table id="forEachTable"></table>
+</section>
+
+<section id="mapLoop">
+<h2>MAP Loop</h2>
+<table id="mapTable"></table>
+</section>
+
+<section id="forInLoop">
+<h2>FOR..IN Loop</h2>
+<table id="forInTable"></table>
+</section>
+
+<section id="forOfLoop">
+<h2>FOR..OF Loop</h2>
+<table id="forOfTable"></table>
+</section>
+
+<script>
+// Ask user for table number
+let userInput = prompt("Enter your table number!");
+let number = parseInt(userInput);
+
+if(isNaN(number)){
+    alert("Please enter a valid number!");
+} else {
+    // Helper function to insert row
+    function addRow(tableId, multiplier, result){
+        let table = document.getElementById(tableId);
+        let row = table.insertRow();
+        let cell1 = row.insertCell(0);
+        let cell2 = row.insertCell(1);
+        let cell3 = row.insertCell(2);
+        cell1.innerHTML = number;
+        cell2.innerHTML = "x " + multiplier;
+        cell3.innerHTML = result;
+    }
+
+    console.log("=== FOR Loop ===");
+    for(let i=1; i<=10; i++){
+        console.log(`${number} x ${i} = ${number*i}`);
+        addRow("forTable", i, number*i);
+    }
+
+    console.log("=== WHILE Loop ===");
+    let j=1;
+    while(j<=10){
+        console.log(`${number} x ${j} = ${number*j}`);
+        addRow("whileTable", j, number*j);
+        j++;
+    }
+
+    console.log("=== DO..WHILE Loop ===");
+    let k=1;
+    do{
+        console.log(`${number} x ${k} = ${number*k}`);
+        addRow("doWhileTable", k, number*k);
+        k++;
+    } while(k<=10);
+
+    console.log("=== FOREACH Loop ===");
+    let arr = Array.from({length:10}, (_,i)=>i+1);
+    arr.forEach(val=>{
+        console.log(`${number} x ${val} = ${number*val}`);
+        addRow("forEachTable", val, number*val);
+    });
+
+    console.log("=== MAP Loop ===");
+    let mapArr = arr.map(val=>number*val);
+    mapArr.forEach((val, idx)=>{
+        console.log(`${number} x ${idx+1} = ${val}`);
+        addRow("mapTable", idx+1, val);
+    });
+
+    console.log("=== FOR..IN Loop ===");
+    for(let index in arr){
+        console.log(`${number} x ${parseInt(index)+1} = ${number*arr[index]}`);
+        addRow("forInTable", parseInt(index)+1, number*arr[index]);
+    }
+
+    console.log("=== FOR..OF Loop ===");
+    let counter = 1;
+    for(let val of arr){
+        console.log(`${number} x ${counter} = ${number*val}`);
+        addRow("forOfTable", counter, number*val);
+        counter++;
+    }
+}
+</script>
+
+</body>
+</html>
